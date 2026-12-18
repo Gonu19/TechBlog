@@ -17,4 +17,30 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			// 한 줄 요약: 목록과 홈 카드에 나온다
+			summary: z.string(),
+			// 예: '2026.03 – 2026.06'
+			period: z.string(),
+			// 예: '개인 프로젝트', '팀 프로젝트 (4명) · 프론트엔드 담당'
+			role: z.string().optional(),
+			stack: z.array(z.string()).default([]),
+			github: z.url().optional(),
+			demo: z.url().optional(),
+			cover: z.optional(image()),
+			// 홈의 '대표 프로젝트'에 올릴지
+			featured: z.boolean().default(false),
+			// 작을수록 앞에 나온다
+			order: z.number().default(100),
+			// true 면 배포 사이트에서는 숨기고 개발 서버에서만 보인다
+			draft: z.boolean().default(false),
+			// 이 프로젝트에 관한 블로그 글 id (src/content/blog 의 파일 이름)
+			relatedPosts: z.array(z.string()).default([]),
+		}),
+});
+
+export const collections = { blog, projects };

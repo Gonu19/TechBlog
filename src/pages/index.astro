@@ -1,67 +1,84 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
 import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import { getProjects } from '../lib/projects';
+
+const featuredProjects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 
 const recentPosts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 5);
 ---
 
-<!doctype html>
-<html lang="ko">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			.intro {
-				margin-bottom: 4em;
-			}
-			.intro h1 {
-				margin-bottom: 0.4em;
-			}
-			.intro h1 em {
-				font-style: normal;
-				color: var(--accent);
-			}
-			.intro p {
-				font-size: 1.1em;
-				color: var(--text);
-				margin: 0;
-			}
-			.section-head {
-				display: flex;
-				align-items: baseline;
-				justify-content: space-between;
-			}
-			.section-head h2 {
-				margin: 0;
-				font-size: 1.1em;
-			}
-			.section-head a {
-				font-size: 0.9em;
-				text-decoration: none;
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="intro">
-				<h1>안녕하세요, <em>{AUTHOR}</em>입니다.</h1>
-				<p>웹 개발자</p>
-			</section>
+<Page title={SITE_TITLE} description={SITE_DESCRIPTION} bareTitle>
+	<section class="intro">
+		<h1>안녕하세요, <em>{AUTHOR}</em>입니다.</h1>
+		<p>웹 개발자</p>
+	</section>
 
-			<section>
+	{
+		featuredProjects.length > 0 && (
+			<section class="block">
 				<div class="section-head">
-					<h2>최근 글</h2>
-					<a href="/blog">전체 보기 →</a>
+					<h2>대표 프로젝트</h2>
+					<a href="/projects">전체 보기 →</a>
 				</div>
-				<PostList posts={recentPosts} />
+				<div class="projects">
+					{featuredProjects.map((project) => (
+						<ProjectCard project={project} />
+					))}
+				</div>
 			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+		)
+	}
+
+	<section class="block">
+		<div class="section-head">
+			<h2>최근 글</h2>
+			<a href="/blog">전체 보기 →</a>
+		</div>
+		<PostList posts={recentPosts} />
+	</section>
+</Page>
+
+<style>
+	.intro {
+		margin-bottom: 4em;
+	}
+	.intro h1 {
+		margin-bottom: 0.4em;
+	}
+	.intro h1 em {
+		font-style: normal;
+		color: var(--accent);
+	}
+	.intro p {
+		font-size: 1.1em;
+		margin: 0;
+	}
+	.block + .block {
+		margin-top: 3.5em;
+	}
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 0.5em;
+	}
+	.section-head h2 {
+		margin: 0;
+		font-size: 1.1em;
+	}
+	.section-head a {
+		font-size: 0.9em;
+		text-decoration: none;
+	}
+	.projects {
+		display: grid;
+		gap: 1em;
+		margin-top: 1em;
+	}
+</style>

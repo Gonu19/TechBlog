@@ -1,0 +1,130 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({ params: { slug: project.id }, props: project }));
+}
+
+const project = Astro.props;
+const { title, summary, period, role, stack, github, demo, cover, relatedPosts } = project.data;
+const { Content } = await render(project);
+
+const related = (await getCollection('blog')).filter((post) => relatedPosts.includes(post.id));
+---
+
+<Page title={title} description={summary} image={cover}>
+	<article>
+		<header class="head">
+			<a class="back" href="/projects">← Projects</a>
+			<h1>{title}</h1>
+			<p class="summary">{summary}</p>
+			<dl class="facts">
+				<div><dt>기간</dt><dd>{period}</dd></div>
+				{role && <div><dt>역할</dt><dd>{role}</dd></div>}
+				{
+					stack.length > 0 && (
+						<div>
+							<dt>기술</dt>
+							<dd>{stack.join(', ')}</dd>
+						</div>
+					)
+				}
+			</dl>
+			{
+				(github || demo) && (
+					<p class="links">
+						{github && <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+						{demo && <a href={demo} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
+					</p>
+				)
+			}
+		</header>
+
+		<div class="prose">
+			<Content />
+		</div>
+
+		{
+			related.length > 0 && (
+				<section class="related">
+					<h2>관련 글</h2>
+					<ul>
+						{related.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</article>
+</Page>
+
+<style>
+	.head {
+		margin-bottom: 2.5em;
+		padding-bottom: 1.5em;
+		border-bottom: 1px solid var(--border);
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: 1em;
+		font-size: 0.9em;
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+	.back:hover {
+		color: var(--accent);
+	}
+	.summary {
+		font-size: 1.1em;
+	}
+	.facts {
+		display: grid;
+		gap: 0.3em;
+		margin: 1.2em 0 0;
+		font-size: 0.92em;
+	}
+	.facts div {
+		display: flex;
+		gap: 1em;
+	}
+	.facts dt {
+		width: 3em;
+		flex-shrink: 0;
+		color: var(--text-muted);
+	}
+	.facts dd {
+		margin: 0;
+	}
+	.links {
+		display: flex;
+		gap: 1.2em;
+		margin: 1em 0 0;
+		font-weight: 600;
+	}
+	.links a {
+		text-decoration: none;
+	}
+	.prose :global(h2) {
+		padding-bottom: 0.3em;
+		border-bottom: 1px solid var(--border);
+	}
+	.related {
+		margin-top: 3em;
+		padding: 1.2em 1.4em;
+		border-radius: 12px;
+		background: var(--bg-subtle);
+	}
+	.related h2 {
+		margin: 0 0 0.5em;
+		font-size: 1em;
+	}
+	.related ul {
+		margin: 0;
+	}
+</style>

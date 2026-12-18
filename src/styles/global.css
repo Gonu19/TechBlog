@@ -66,14 +66,19 @@ body {
 	word-break: keep-all;
 	overflow-wrap: break-word;
 	-webkit-font-smoothing: antialiased;
+	/* 내용이 짧아도 푸터가 화면 맨 아래에 붙게 한다 */
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 	transition:
 		background-color 0.2s ease,
 		color 0.2s ease;
 }
 main {
+	flex: 1 0 auto;
 	width: var(--content-width);
 	max-width: calc(100% - 2em);
-	margin: auto;
+	margin: 0 auto;
 	padding: 3.5em 1em;
 }
 

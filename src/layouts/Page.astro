@@ -1,0 +1,36 @@
+---
+// 날짜가 없는 일반 페이지(About, Projects 등)용 레이아웃
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: ImageMetadata;
+	/** 탭 제목에 사이트 이름을 붙이지 않을 때(홈) true */
+	bareTitle?: boolean;
+}
+
+const { title, description, image, bareTitle = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead
+			title={bareTitle ? title : `${title} | ${SITE_TITLE}`}
+			description={description}
+			image={image}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

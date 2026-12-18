@@ -1,0 +1,100 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, period, role, stack, draft } = project.data;
+---
+
+<a class="card" href={`/projects/${project.id}/`}>
+	<div class="top">
+		<span class="title">{title}</span>
+		{draft && <span class="draft">draft</span>}
+	</div>
+	<p class="summary">{summary}</p>
+	<p class="meta">
+		{period}
+		{role && <span> · {role}</span>}
+	</p>
+	{
+		stack.length > 0 && (
+			<ul class="stack">
+				{stack.map((s) => (
+					<li>{s}</li>
+				))}
+			</ul>
+		)
+	}
+</a>
+
+<style>
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4em;
+		padding: 1.25em 1.4em;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		color: inherit;
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			transform 0.15s ease;
+	}
+	.card:hover {
+		border-color: var(--accent);
+		transform: translateY(-2px);
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+	}
+	.title {
+		font-weight: 700;
+		font-size: 1.1em;
+		color: var(--text-strong);
+		letter-spacing: -0.02em;
+	}
+	.card:hover .title {
+		color: var(--accent);
+	}
+	.draft {
+		font-size: 0.7em;
+		padding: 0.1em 0.5em;
+		border-radius: 999px;
+		border: 1px dashed var(--text-muted);
+		color: var(--text-muted);
+	}
+	.summary {
+		margin: 0;
+		font-size: 0.95em;
+	}
+	.meta {
+		margin: 0;
+		font-size: 0.85em;
+		color: var(--text-muted);
+	}
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		list-style: none;
+		margin: 0.3em 0 0;
+		padding: 0;
+	}
+	.stack li {
+		margin: 0;
+		font-size: 0.78em;
+		padding: 0.15em 0.6em;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+	}
+	:global(:root[data-theme='dark']) .stack li {
+		color: var(--accent);
+	}
+</style>
