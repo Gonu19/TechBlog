@@ -4,7 +4,11 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import PostList from '../../components/PostList.astro';
+import TagList from '../../components/TagList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { getTagCounts } from '../../lib/tags';
+
+const tagCounts = await getTagCounts();
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -20,7 +24,8 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main>
 			<h1>Blog</h1>
-			<p class="count">글 {posts.length}개</p>
+			<p class="count">글 {posts.length}개 · <a href="/tags">태그별 보기</a></p>
+			<TagList tags={tagCounts.map(([tag]) => tag)} />
 			<PostList posts={posts} />
 		</main>
 		<Footer />
@@ -28,6 +33,12 @@ const posts = (await getCollection('blog')).sort(
 			.count {
 				color: var(--text-muted);
 				font-size: 0.9em;
+			}
+			.count a {
+				text-decoration: none;
+			}
+			main :global(.post-list) {
+				margin-top: 1.5em;
 			}
 		</style>
 	</body>

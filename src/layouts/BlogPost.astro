@@ -5,11 +5,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import TagList from '../components/TagList.astro';
 import { SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,6 +30,9 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				color: var(--text-muted);
 				font-size: 0.9em;
 			}
+			.post-tags {
+				margin-top: 0.8em;
+			}
 			.hero-image {
 				margin-bottom: 2.5em;
 			}
@@ -47,10 +51,10 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 	<body>
 		<Header />
 		<main>
-			<article>
+			<article data-pagefind-body>
 				<header class="post-head">
 					<h1>{title}</h1>
-					<div class="meta">
+					<div class="meta" data-pagefind-ignore>
 						<FormattedDate date={pubDate} />
 						{
 							updatedDate && (
@@ -61,6 +65,11 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							)
 						}
 					</div>
+					{tags?.length > 0 && (
+						<div class="post-tags" data-pagefind-ignore>
+							<TagList tags={tags} />
+						</div>
+					)}
 				</header>
 				{
 					heroImage && (

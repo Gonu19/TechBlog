@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
 
 interface Props {
 	posts: CollectionEntry<'blog'>[];
@@ -20,6 +21,11 @@ const { posts } = Astro.props;
 						<FormattedDate date={post.data.pubDate} />
 					</span>
 				</a>
+				{post.data.tags.length > 0 && (
+					<div class="tags">
+						<TagList tags={post.data.tags} />
+					</div>
+				)}
 			</li>
 		))
 	}
@@ -60,5 +66,9 @@ const { posts } = Astro.props;
 	.date {
 		color: var(--text-muted);
 		font-size: 0.85em;
+	}
+	/* 태그는 글 링크 밖에 둔다(링크 안에 링크를 넣을 수 없어서) */
+	.tags {
+		margin: -0.6em 0 1.25em;
 	}
 </style>

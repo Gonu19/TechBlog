@@ -1,0 +1,74 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Search" description="블로그 글과 프로젝트 검색">
+	<h1>Search</h1>
+	<div id="search"></div>
+	<p class="dev-note" hidden>
+		검색 색인은 <code>npm run build</code> 때 만들어집니다. 개발 서버에서는 동작하지 않으니
+		<code>npm run build && npm run preview</code>로 확인하세요.
+	</p>
+	<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+</Page>
+
+<script is:inline>
+	// Pagefind 는 빌드 결과(dist)에만 있으므로 import 하지 않고 런타임에 불러온다.
+	(() => {
+		const s = document.createElement('script');
+		s.src = '/pagefind/pagefind-ui.js';
+		s.onload = () => {
+			// eslint-disable-next-line no-undef
+			new PagefindUI({
+				element: '#search',
+				showSubResults: true,
+				showImages: false,
+				resetStyles: false,
+				translations: {
+					placeholder: '글, 프로젝트 검색',
+					zero_results: '[SEARCH_TERM]에 대한 결과가 없습니다',
+					many_results: '[SEARCH_TERM] 검색 결과 [COUNT]개',
+					one_result: '[SEARCH_TERM] 검색 결과 [COUNT]개',
+					load_more: '더 보기',
+					clear_search: '지우기',
+				},
+			});
+			const input = document.querySelector('#search input');
+			input?.focus();
+			// 헤더 등에서 /search?q=... 로 넘어오면 바로 검색
+			const q = new URLSearchParams(location.search).get('q');
+			if (q && input) {
+				input.value = q;
+				input.dispatchEvent(new Event('input'));
+			}
+		};
+		s.onerror = () => {
+			document.querySelector('.dev-note').hidden = false;
+		};
+		document.body.append(s);
+	})();
+</script>
+
+<style>
+	.dev-note {
+		color: var(--text-muted);
+		font-size: 0.9em;
+	}
+	/* Pagefind UI 를 사이트 테마에 맞춘다 */
+	#search {
+		--pagefind-ui-scale: 0.9;
+		--pagefind-ui-primary: var(--accent);
+		--pagefind-ui-text: var(--text);
+		--pagefind-ui-background: var(--bg);
+		--pagefind-ui-border: var(--border);
+		--pagefind-ui-tag: var(--bg-subtle);
+		--pagefind-ui-border-width: 1px;
+		--pagefind-ui-border-radius: 10px;
+		--pagefind-ui-font: var(--font-sans);
+		margin-top: 1.5em;
+	}
+	#search :global(mark) {
+		background: var(--accent-soft);
+		color: var(--text-strong);
+	}
+</style>

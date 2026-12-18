@@ -16,7 +16,7 @@ const related = (await getCollection('blog')).filter((post) => relatedPosts.incl
 ---
 
 <Page title={title} description={summary} image={cover}>
-	<article>
+	<article data-pagefind-body>
 		<header class="head">
 			<a class="back" href="/projects">← Projects</a>
 			<h1>{title}</h1>

@@ -1,0 +1,18 @@
+---
+import TagList from '../../components/TagList.astro';
+import Page from '../../layouts/Page.astro';
+import { getTagCounts } from '../../lib/tags';
+
+const tagCounts = await getTagCounts();
+---
+
+<Page title="Tags" description="주제별로 글 모아 보기">
+	<h1>Tags</h1>
+	{
+		tagCounts.length > 0 ? (
+			<TagList tags={tagCounts.map(([tag]) => tag)} counts={new Map(tagCounts)} />
+		) : (
+			<p>아직 태그가 없습니다.</p>
+		)
+	}
+</Page>

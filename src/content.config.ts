@@ -14,6 +14,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// 소문자·하이픈 권장 (예: [astro, web-performance]). URL 에 그대로 쓰인다.
+			tags: z.array(z.string()).default([]),
 		}),
 });
 

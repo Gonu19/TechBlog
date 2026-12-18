@@ -11,6 +11,15 @@ import ThemeToggle from './ThemeToggle.astro';
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/projects">Projects</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
+			<a class="icon" href="/search">
+				<span class="sr-only">검색</span>
+				<svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19">
+					<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+						<circle cx="11" cy="11" r="7"></circle>
+						<path d="M20 20l-3.5-3.5"></path>
+					</g>
+				</svg>
+			</a>
 			<a class="icon" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
 				<span class="sr-only">GitHub</span>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="20" height="20">
