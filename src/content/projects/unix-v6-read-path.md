@@ -1,7 +1,7 @@
 ---
 title: UNIX V6 read() 경로 분석
 summary: read() 한 번이 fd → 열린 파일 → inode → 디스크 블록 → 버퍼 캐시를 거쳐 디스크까지 가는 길을 UNIX V6 커널 소스로 따라간 분석
-period: 2026.11
+period: '2026.11'
 role: 운영체제 과목 개인 과제
 stack: [C, UNIX V6]
 github: https://github.com/Gonu19/unix-v6-read-path-analysis
