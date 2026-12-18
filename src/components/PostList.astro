@@ -10,6 +10,8 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
+{posts.length === 0 && <p class="empty">첫 글을 준비하고 있습니다.</p>}
+
 <ul class="post-list">
 	{
 		posts.map((post) => (
@@ -32,6 +34,10 @@ const { posts } = Astro.props;
 </ul>
 
 <style>
+	.empty {
+		padding: 1.25em 0;
+		color: var(--text-muted);
+	}
 	.post-list {
 		list-style: none;
 		margin: 0;

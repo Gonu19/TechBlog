@@ -1,19 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
 import PostList from '../../components/PostList.astro';
 import Page from '../../layouts/Page.astro';
+import { getPosts } from '../../lib/posts';
 import { getTagCounts } from '../../lib/tags';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = await getPosts();
 	const tags = (await getTagCounts()).map(([tag]) => tag);
 	return tags.map((tag) => ({
 		params: { tag },
 		props: {
 			tag,
-			posts: posts
-				.filter((post) => post.data.tags.includes(tag))
-				.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+			posts: posts.filter((post) => post.data.tags.includes(tag)),
 		},
 	}));
 }

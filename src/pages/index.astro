@@ -1,16 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Page from '../layouts/Page.astro';
+import { getPosts } from '../lib/posts';
 import { getProjects } from '../lib/projects';
 
 const featuredProjects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 
-const recentPosts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 5);
+const recentPosts = (await getPosts()).slice(0, 5);
 ---
 
 <Page title={SITE_TITLE} description={SITE_DESCRIPTION} bareTitle>

@@ -9,7 +9,7 @@ featured: true
 order: 1
 # draft: true 라서 배포 사이트에는 나오지 않고, npm run dev 에서만 보인다.
 draft: true
-relatedPosts: [first-post]
+relatedPosts: [hello-world]
 ---
 
 ## 문제

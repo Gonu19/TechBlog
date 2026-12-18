@@ -16,6 +16,8 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			// 소문자·하이픈 권장 (예: [astro, web-performance]). URL 에 그대로 쓰인다.
 			tags: z.array(z.string()).default([]),
+			// true 면 배포 사이트에서는 숨기고 개발 서버에서만 보인다
+			draft: z.boolean().default(false),
 		}),
 });
 

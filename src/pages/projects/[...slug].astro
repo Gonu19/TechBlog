@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getPosts } from '../../lib/posts';
 import Page from '../../layouts/Page.astro';
 import { getProjects } from '../../lib/projects';
 
@@ -12,7 +13,7 @@ const project = Astro.props;
 const { title, summary, period, role, stack, github, demo, cover, relatedPosts } = project.data;
 const { Content } = await render(project);
 
-const related = (await getCollection('blog')).filter((post) => relatedPosts.includes(post.id));
+const related = (await getPosts()).filter((post) => relatedPosts.includes(post.id));
 ---
 
 <Page title={title} description={summary} image={cover}>
