@@ -7,10 +7,11 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import TagList from '../components/TagList.astro';
 import { SITE_TITLE } from '../consts';
+import { categoryHref } from '../lib/categories';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, tags } = Astro.props;
 ---
 
 <!doctype html>
@@ -56,6 +57,7 @@ const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.prop
 					<h1>{title}</h1>
 					<div class="meta" data-pagefind-ignore>
 						<FormattedDate date={pubDate} />
+						{category && <> · <a href={categoryHref(category)}>{category}</a></>}
 						{
 							updatedDate && (
 								<span>

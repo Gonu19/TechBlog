@@ -14,6 +14,13 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// 글의 큰 분류 하나 (예: CS). 새 이름을 적으면 메뉴에 자동으로 생긴다.
+			// URL 에 쓰이므로 / ? # % 는 쓸 수 없다.
+			category: z
+				.string()
+				.trim()
+				.regex(/^[^/?#%]+$/, '카테고리에 / ? # % 는 쓸 수 없고, 비워 둘 수 없다')
+				.optional(),
 			// 소문자·하이픈 권장 (예: [astro, web-performance]). URL 에 그대로 쓰인다.
 			tags: z.array(z.string()).default([]),
 			// true 면 배포 사이트에서는 숨기고 개발 서버에서만 보인다

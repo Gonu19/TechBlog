@@ -21,6 +21,7 @@ const { posts } = Astro.props;
 					<span class="description">{post.data.description}</span>
 					<span class="date">
 						<FormattedDate date={post.data.pubDate} />
+						{post.data.category && <> · {post.data.category}</>}
 					</span>
 				</a>
 				{post.data.tags.length > 0 && (
