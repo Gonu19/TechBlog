@@ -1,0 +1,37 @@
+name: CI
+
+# 언제 돌릴지: PR 을 열거나 새 커밋을 올릴 때, 그리고 main 에 들어간 뒤 한 번 더
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# 이 워크플로가 받는 권한. 코드를 읽기만 하면 된다
+permissions:
+  contents: read
+
+# 같은 브랜치에 새 커밋이 올라오면 돌고 있던 이전 실행을 취소한다
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # 매번 새로 만든 빈 리눅스 컴퓨터에서 돈다
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # 빈 컴퓨터에 저장소 코드를 내려받는다
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          # 내려받은 npm 패키지를 저장해 두고 다음 실행에서 다시 쓴다
+          cache: npm
+
+      # package-lock.json 에 적힌 버전 그대로 설치한다 (npm install 과 다른 점)
+      - run: npm ci
+
+      # 종료 코드가 0 이 아니면 여기서 실패로 끝난다
+      - run: npm run build
